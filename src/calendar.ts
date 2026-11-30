@@ -148,7 +148,7 @@ export function verdictFor(site: SiteEntry, asOf: string): SiteResult {
     base.note = `Past official support (${cal.securityUntil}), but ${entry.source} still backports fixes with no published end date - confirm with the vendor.`;
     return base;
   }
-  if (daysBetween(asOf, entry.coverageUntil) > 0) {
+  if (daysBetween(asOf, entry.coverageUntil) >= 0) {
     base.verdict = "BACKPORT-COVERED";
     const paid = entry.paid ? " (paid licence)" : "";
     base.note = `Past official support (${cal.securityUntil}), but ${entry.source} covers PHP ${branch} until ${entry.coverageUntil}${paid}.`;

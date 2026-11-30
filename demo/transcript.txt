@@ -56,7 +56,7 @@ DISTRO / BRANCH  COVERS UNTIL  SOURCE
 ubuntu-22.04 / 8.1  2027-04-30  Ubuntu 22.04 LTS standard support
 ubuntu-20.04-pro / 7.4  2030-04-30  Ubuntu 20.04 LTS via paid Ubuntu Pro (ESM) (paid)
 debian-12 / 8.2  2028-06-30  Debian 12 LTS (bookworm)
-debian-11 / 7.4  2026-06-30  Debian 11 LTS (bullseye) - coverage has ended
+debian-11 / 7.4  2026-08-31  Debian 11 LTS (bullseye) - coverage has ended
 rhel-8 / 8.2  2029-05-31  RHEL 8 PHP 8.2 Application Stream
 rhel-9 / 8.2  2029-05-31  RHEL 9 PHP 8.2 Application Stream
 sury / 7.4  no published end date  Ondrej Sury PHP repository (deb.sury.org)

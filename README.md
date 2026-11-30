@@ -104,11 +104,11 @@ Older branches (7.3 and below) are in `src/eol.json`. The snapshot is dated: `au
 | Ubuntu 22.04 LTS | 8.1 | 30 Apr 2027 |
 | Ubuntu 20.04 via paid Ubuntu Pro | 7.4 | 30 Apr 2030 |
 | Debian 12 (bookworm) LTS | 8.2 | 30 Jun 2028 |
-| Debian 11 (bullseye) LTS | 7.4 | 30 Jun 2026 (ended) |
+| Debian 11 (bullseye) LTS | 7.4 | 31 Aug 2026 (ended) |
 | RHEL 8 / 9 Application Stream | 8.2 | 31 May 2029 |
 | Ondrej Sury repository | 7.4 / 8.0 / 8.1 | no published end date |
 
-Two honest consequences follow. First, a site on PHP 8.1 with `ubuntu-22.04` in the manifest is BACKPORT-COVERED, not EOL - the same version on an unknown host is EOL. Second, coverage ends: a Debian 11 site on PHP 7.4 was covered until 30 June 2026 and is EOL now. `explain backports` prints the full table with sources.
+Two honest consequences follow. First, a site on PHP 8.1 with `ubuntu-22.04` in the manifest is BACKPORT-COVERED, not EOL - the same version on an unknown host is EOL. Second, coverage ends: a Debian 11 site on PHP 7.4 was covered until 31 August 2026 and is EOL now. `explain backports` prints the full table with sources.
 
 Paid extended support (CloudLinux, TuxCare, Zend) is deliberately not in the table: it depends on a live licence, and a manifest cannot prove a licence exists.
 

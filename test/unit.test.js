@@ -58,7 +58,7 @@ test("backport table has the verified distro rows", () => {
   assert.equal(find("debian-12", "8.2")?.coverageUntil, "2028-06-30");
   assert.equal(find("rhel-9", "8.2")?.coverageUntil, "2029-05-31");
   assert.equal(find("ubuntu-22.04", "8.1")?.coverageUntil, "2027-04-30");
-  assert.equal(find("debian-11", "7.4")?.coverageUntil, "2026-06-30");
+  assert.equal(find("debian-11", "7.4")?.coverageUntil, "2026-08-31");
   assert.equal(find("sury", "8.1")?.coverageUntil, null);
 });
 
@@ -116,13 +116,36 @@ test("verdict: 8.2 on Debian 12 is BACKPORT-COVERED until 2028-06-30", () => {
   assert.equal(r.coverageUntil, "2028-06-30");
 });
 
+test("verdict: 7.4 on Debian 11 is BACKPORT-COVERED on 2026-07-15 (LTS ran to 2026-08-31)", () => {
+  const r = verdictFor(
+    { site: "a", php: "7.4.33", distro: "debian-11" },
+    "2026-07-15",
+  );
+  assert.equal(r.verdict, "BACKPORT-COVERED");
+  assert.equal(r.coverageUntil, "2026-08-31");
+});
+
+test("verdict: backport coverage includes its end date (as-of == coverageUntil)", () => {
+  const r = verdictFor(
+    { site: "a", php: "7.4.33", distro: "debian-11" },
+    "2026-08-31",
+  );
+  assert.equal(r.verdict, "BACKPORT-COVERED");
+  assert.equal(r.coverageUntil, "2026-08-31");
+  const dayAfter = verdictFor(
+    { site: "a", php: "7.4.33", distro: "debian-11" },
+    "2026-09-01",
+  );
+  assert.equal(dayAfter.verdict, "EOL");
+});
+
 test("verdict: expired backport coverage is EOL, and the note says when", () => {
   const r = verdictFor(
     { site: "a", php: "7.4.33", distro: "debian-11" },
     AS_OF,
   );
   assert.equal(r.verdict, "EOL");
-  assert.match(r.note, /2026-06-30/);
+  assert.match(r.note, /2026-08-31/);
 });
 
 test("verdict: Sury backport has no end date, still BACKPORT-COVERED with a warning", () => {
