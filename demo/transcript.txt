@@ -1,0 +1,64 @@
+# phpfleet demo - real CLI output
+# (fixtures are synthetic fleet manifests in examples/;
+#  fleet-mixed mixes four verdicts; the audit is run
+#  with --as-of 2026-11-30, the date the EOL calendar was verified.)
+
+$ phpfleet init demo-fleet
+Created demo-fleet/phpfleet.json
+Created demo-fleet/phpfleet.config.json
+Edit phpfleet.json with your fleet, then run: phpfleet audit phpfleet.json
+
+$ phpfleet audit examples/fleet-mixed/manifest.json --as-of 2026-11-30
+phpfleet audit - 6 site(s) as of 2026-11-30 (calendar verified 2026-11-30)
+Audits the manifest you supplied - it does not probe the live site.
+
+SITE                         PHP        VERDICT          DAYS       NOTE
+----------------------------------------------------------------------------------------------------
+shop.example.test            8.4.28     OK               762        Actively supported until 2026-12-31; security fixes until 2028-12-31.
+blog.example.test            8.2.36     EOL-SOON         31         Security support ends in 31 days (2026-12-31).
+                                        PLUGIN                      Contact Form 7 6.2 (Oct 2026) needs PHP 8.3 - this site cannot install current versions, security fixes included.
+old-shop.example.test        8.1.34     EOL              334 past   End of life 334 days ago (2025-12-31); no backport coverage declared for this site.
+intranet.example.test        8.1.34     BACKPORT-COVERED 334 past   Past official support (2025-12-31), but Ubuntu 22.04 LTS standard support covers PHP 8.1 until 2027-04-30.
+docs.example.test            8.2.36     EOL-SOON         31         Security support ends in 31 days (2026-12-31).
+archive.example.test         7.4.33     EOL              1463 past  End of life 1463 days ago (2022-11-28); no backport coverage declared for this site.
+----------------------------------------------------------------------------------------------------
+Summary: 1 OK, 2 EOL-SOON, 2 EOL, 1 BACKPORT-COVERED, 0 UNKNOWN; 1 site(s) blocked from plugin updates.
+Nearest deadline: blog.example.test in 31 day(s).
+exit: 1
+
+$ phpfleet audit examples/fleet-plugin-blocked/manifest.json --as-of 2026-11-30
+phpfleet audit - 2 site(s) as of 2026-11-30 (calendar verified 2026-11-30)
+Audits the manifest you supplied - it does not probe the live site.
+
+SITE                         PHP        VERDICT          DAYS       NOTE
+----------------------------------------------------------------------------------------------------
+forms.example.test           8.2.36     EOL-SOON         31         Security support ends in 31 days (2026-12-31).
+                                        PLUGIN                      Contact Form 7 6.2 (Oct 2026) needs PHP 8.3 - this site cannot install current versions, security fixes included.
+modern.example.test          8.3.37     OK               396        Security fixes only since 2025-12-31; supported until 2027-12-31.
+----------------------------------------------------------------------------------------------------
+Summary: 1 OK, 1 EOL-SOON, 0 EOL, 0 BACKPORT-COVERED, 0 UNKNOWN; 1 site(s) blocked from plugin updates.
+Nearest deadline: forms.example.test in 31 day(s).
+
+$ phpfleet check examples/fleet-mixed/manifest.json --as-of 2026-11-30
+phpfleet check: 6 site(s), 2 EOL, 2 EOL-SOON, 1 BACKPORT-COVERED, 0 UNKNOWN - FAIL
+exit: 1
+
+$ phpfleet explain backports
+Backports: who still patches old PHP (verified 2026-11-30)
+Once the PHP project stops fixing a version, fixes can still come from
+the Linux distribution or host, on their own timetable. phpfleet counts
+a site as BACKPORT-COVERED only when the distro/host in the manifest
+matches a row below and its coverage end date is still in the future.
+Paid extended support (CloudLinux, TuxCare, Zend) is not in the table:
+it depends on a live licence, so a manifest cannot prove it.
+
+DISTRO / BRANCH  COVERS UNTIL  SOURCE
+ubuntu-22.04 / 8.1  2027-04-30  Ubuntu 22.04 LTS standard support
+ubuntu-20.04-pro / 7.4  2030-04-30  Ubuntu 20.04 LTS via paid Ubuntu Pro (ESM) (paid)
+debian-12 / 8.2  2028-06-30  Debian 12 LTS (bookworm)
+debian-11 / 7.4  2026-06-30  Debian 11 LTS (bullseye) - coverage has ended
+rhel-8 / 8.2  2029-05-31  RHEL 8 PHP 8.2 Application Stream
+rhel-9 / 8.2  2029-05-31  RHEL 9 PHP 8.2 Application Stream
+sury / 7.4  no published end date  Ondrej Sury PHP repository (deb.sury.org)
+sury / 8.0  no published end date  Ondrej Sury PHP repository (deb.sury.org)
+sury / 8.1  no published end date  Ondrej Sury PHP repository (deb.sury.org)

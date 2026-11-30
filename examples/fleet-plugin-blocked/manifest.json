@@ -1,0 +1,1 @@
+{"fleet":"synthetic plugin-blocked fleet - example data, not real sites","sites":[{"distro":"debian-12","php":"8.2.36","plugins":["contact-form-7"],"site":"forms.example.test"},{"php":"8.3.37","plugins":["contact-form-7"],"site":"modern.example.test"}],"version":1}
